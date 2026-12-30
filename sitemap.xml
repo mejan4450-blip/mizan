@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- হোস্টিংয়ের পর নিচের ঠিকানাটা নিজের আসল ঠিকানা দিয়ে বদলে দিন, যেমন: https://username.github.io/mizan/ -->
+<!-- হোস্টিংয়ের পর নিচের ঠিকানাটা নিজের আসল ঠিকানা দিয়ে বদলে দিন, যেমন: https://mejan4450-blip.github.io/mizan/ -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://username.github.io/mizan/</loc>
+    <loc>https://mejan4450-blip.github.io/mizan/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>

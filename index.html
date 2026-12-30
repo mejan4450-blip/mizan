@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="মিজান ওয়েবসাইট — মিজানের ছবি, ভিডিও ও গান দেখুন ও ডাউনলোড করুন। সঙ্গে মিজান স্টোরেজ অ্যাপ ফ্রি ডাউনলোড করুন: Google Drive ফোল্ডারে ছবি-ভিডিও-গান রাখুন, মোবাইল ও Android TV-তে চলবে।" />
+<meta name="keywords" content="মিজান, মিজান ওয়েবসাইট, মিজান স্টোরেজ, মিজান স্টোরেজ অ্যাপ, Mizan, Mizan Storage, ছবি ভিডিও গান ডাউনলোড, অ্যাপ ডাউনলোড" />
+<meta name="author" content="মিজান" />
+<meta name="robots" content="index, follow" />
+<!-- হোস্টিংয়ের পর canonical-এ নিজের আসল ঠিকানা বসান, যেমন: https://username.github.io/mizan/ -->
+<link rel="canonical" href="./" />
+<meta property="og:title" content="মিজান — ছবি, ভিডিও, গান ও মিজান স্টোরেজ অ্যাপ" />
+<meta property="og:description" content="মিজানের ছবি, ভিডিও ও গান দেখুন ও ডাউনলোড করুন। মিজান স্টোরেজ অ্যাপ ফ্রি ডাউনলোড করুন।" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="photo.jpg" />
+<meta property="og:locale" content="bn_BD" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="icon.png" />
+<title>মিজান — ছবি, ভিডিও, গান ও মিজান স্টোরেজ অ্যাপ</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","name":"মিজান","alternateName":["Mizan","মিজান ওয়েবসাইট"],"inLanguage":"bn","description":"মিজানের ছবি, ভিডিও ও গান দেখা ও ডাউনলোড করার ওয়েবসাইট, সঙ্গে মিজান স্টোরেজ অ্যাপ।"},
+{"@type":"Person","name":"মিজান","alternateName":"Mizan","image":"photo.jpg"},
+{"@type":"SoftwareApplication","name":"মিজান স্টোরেজ","alternateName":"Mizan Storage","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 5.0+","offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"},"description":"Google Drive ফোল্ডারে ছবি, ভিডিও ও গান রাখার অ্যাপ। আপলোড, দেখা ও ডাউনলোড — মোবাইল ও Android TV-তে চলবে।","downloadUrl":"mizan-storage.apk"}
+]}
+</script>
+<style>
+  :root{
+    --bg:#eef6e9; --surface:#ffffff; --surface-2:#e3f0da;
+    --ink:#152a1b; --muted:#4b6353; --line:#cfe0c4;
+    --green:#177a3a; --green-dark:#0f5c2b; --orange:#e86a10; --orange-dark:#c85608;
+    --badge-bg:#fff3e4; --badge-ink:#9a4a06;
+    --shadow:0 18px 44px rgba(21,64,34,.16);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1a11; --surface:#14251a; --surface-2:#1a3022;
+      --ink:#eaf5ec; --muted:#a9c4b0; --line:#284434;
+      --green:#3cb968; --green-dark:#2ea355; --orange:#f07f24; --orange-dark:#e86a10;
+      --badge-bg:#33220f; --badge-ink:#ffb066;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+    font-size:17px; line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  a{color:inherit}
+  button,[role="button"]{min-height:44px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:44px 0 30px}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}
+  .app-name{font-size:clamp(2.5rem,6vw,4rem);line-height:1.15;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+  .app-name .dot{color:var(--orange)}
+  .tagline{font-size:clamp(1.12rem,2.4vw,1.35rem);color:var(--muted);margin:0 0 22px;max-width:34ch}
+  .tagline strong{color:var(--ink)}
+  .badges{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 26px;padding:0;list-style:none}
+  .badges li{
+    background:var(--badge-bg);color:var(--badge-ink);font-weight:600;font-size:.95rem;
+    padding:5px 14px;border-radius:999px;border:1px solid var(--line);
+  }
+  .download-btn{
+    display:inline-flex;align-items:center;gap:12px;text-decoration:none;
+    background:var(--orange);color:#fff;font-weight:700;font-size:1.3rem;
+    padding:16px 34px;border-radius:16px;box-shadow:0 12px 28px rgba(232,106,16,.35);
+    transition:background .15s ease, transform .15s ease;
+  }
+  .download-btn:hover{background:var(--orange-dark)}
+  .download-btn:active{transform:scale(.98)}
+  .download-btn svg{width:26px;height:26px;flex:none}
+  .download-note{color:var(--muted);font-size:.98rem;margin:14px 0 0}
+  .photo-box{position:relative}
+  .photo-box img{
+    width:100%;height:auto;display:block;border-radius:26px;box-shadow:var(--shadow);
+    aspect-ratio:3/4;object-fit:cover;object-position:center 22%;
+  }
+  .photo-badge{
+    position:absolute;left:16px;bottom:16px;background:var(--green);color:#fff;
+    font-weight:700;font-size:1.05rem;padding:8px 18px;border-radius:999px;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:34px 0}
+  h2{font-size:clamp(1.6rem,3.6vw,2.1rem);margin:0 0 8px;line-height:1.3}
+  .section-sub{color:var(--muted);margin:0 0 26px;max-width:60ch}
+
+  .features{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:0;padding:0;list-style:none}
+  .features li{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:20px 22px;display:flex;gap:16px;align-items:flex-start;
+  }
+  .features .icon{
+    flex:none;width:48px;height:48px;border-radius:14px;background:var(--surface-2);
+    display:flex;align-items:center;justify-content:center;color:var(--green);
+  }
+  .features .icon svg{width:26px;height:26px}
+  .features h3{margin:2px 0 4px;font-size:1.12rem;line-height:1.4}
+  .features p{margin:0;color:var(--muted);font-size:.99rem}
+
+  .install-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .install-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+  .install-card h3{margin:0 0 16px;font-size:1.3rem;display:flex;align-items:center;gap:11px}
+  .install-card h3 .icon{
+    width:44px;height:44px;border-radius:12px;background:var(--surface-2);color:var(--green);
+    display:inline-flex;align-items:center;justify-content:center;flex:none;
+  }
+  .install-card h3 .icon svg{width:24px;height:24px}
+  .steps{margin:0;padding:0;list-style:none;counter-reset:step}
+  .steps li{counter-increment:step;position:relative;padding:0 0 16px 46px}
+  .steps li:last-child{padding-bottom:2px}
+  .steps li::before{
+    content:counter(step);position:absolute;left:0;top:1px;width:32px;height:32px;
+    border-radius:50%;background:var(--green);color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center;font-size:1rem;
+  }
+  .steps strong{display:block;line-height:1.45}
+  .steps span{color:var(--muted);font-size:.97rem}
+
+  .note{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:16px;
+    padding:16px 20px;margin-top:18px;color:var(--ink);font-size:1rem;
+  }
+  .note strong{color:var(--green-dark)}
+  @media (prefers-color-scheme: dark){ .note strong{color:var(--green)} }
+
+  .final{
+    text-align:center;background:var(--surface);border:1px solid var(--line);
+    border-radius:26px;padding:40px 24px;margin-bottom:14px;
+  }
+  .final h2{margin-bottom:6px}
+  .final p{color:var(--muted);margin:0 auto 24px;max-width:46ch}
+
+  footer{padding:10px 0 44px;text-align:center;color:var(--muted);font-size:.95rem}
+  footer p{margin:4px 0}
+
+  @media (max-width:760px){
+    .hero{padding:26px 0 14px}
+    .hero-grid{grid-template-columns:1fr;gap:26px}
+    .photo-box{order:-1;max-width:420px;margin:0 auto;width:100%}
+    .tagline{max-width:none}
+    .download-btn{width:100%;justify-content:center;font-size:1.22rem;padding:16px 20px}
+    .features{grid-template-columns:1fr}
+    .install-grid{grid-template-columns:1fr}
+    section{padding:26px 0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .download-btn{transition:none}
+  }
+  .media-btn{background:var(--green);box-shadow:0 12px 28px rgba(23,122,58,.35);margin-bottom:14px}
+  .media-btn:hover{background:var(--green-dark)}
+  @media (max-width:760px){ .media-btn{width:100%;justify-content:center} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="app-name">মিজান<span class="dot">।</span></h1>
+      <p class="tagline">আমার <strong>ছবি, ভিডিও আর গান</strong> — সবাই দেখতে পারবে, ডাউনলোডও করতে পারবে। সঙ্গে আছে <strong>মিজান স্টোরেজ অ্যাপ</strong>।</p>
+      <ul class="badges">
+        <li>ছবি • ভিডিও • গান</li>
+        <li>সবার জন্য ফ্রি</li>
+        <li>Android ফোন ও টিভি</li>
+      </ul>
+      <a class="download-btn media-btn" href="https://muse.ai/library/artifacts/mijaan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5Z"/></svg>
+        আমার ছবি-ভিডিও-গান দেখুন
+      </a>
+      <a class="download-btn" href="mizan-storage.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+        মিজান স্টোরেজ অ্যাপ ডাউনলোড করুন
+      </a>
+      <p class="download-note">অ্যাপের বাটনে চাপ দিলেই APK ফাইল ডাউনলোড শুরু হবে। তারপর নিচের নিয়ম দেখে ইনস্টল করুন।</p>
+    </div>
+    <div class="photo-box">
+      <img src="photo.jpg" alt="মিজান স্টোরেজ অ্যাপের ছবি — সবুজ দেয়ালের সামনে দাঁড়িয়ে থাকা মিজান" width="900" height="1200" />
+      <span class="photo-badge">Gmail-এর ফ্রি ১৫ জিবি জায়গা</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="media-title">
+    <div class="wrap">
+      <h2 id="media-title">আমার ছবি-ভিডিও-গান</h2>
+      <p class="section-sub">আমার সব ছবি, ভিডিও, অডিও আর গান এক জায়গায় রাখা আছে। আপলোড শুধু আমিই দিই — বাকি সবাই দেখতে, ভিডিও ও গান চালাতে আর ডাউনলোড করতে পারে।</p>
+      <a class="download-btn media-btn" href="https://muse.ai/library/artifacts/mijaan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5Z"/></svg>
+        ছবি-ভিডিও-গান দেখুন
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 id="features-title">মিজান স্টোরেজ অ্যাপে যা যা পাবেন</h2>
+      <p class="section-sub">সবকিছু সহজ বাংলায়, ঝামেলা ছাড়া।</p>
+      <ul class="features">
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-8.97A7 7 0 0 0 4.3 12.6 4.8 4.8 0 0 0 6 19Z"/></svg></span>
+          <div>
+            <h3>Google Drive স্টোরেজ</h3>
+            <p>ছবি, ভিডিও আর গান আপনার Drive-এর “মিজান স্টোরেজ” ফোল্ডারে রাখুন — মোবাইল হারিয়ে গেলেও ফাইল থাকবে।</p>
+          </div>
+        </li>
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m6.5 9.5 5.5-5.5 5.5 5.5"/><path d="M4 20h16"/></svg></span>
+          <div>
+            <h3>গ্যালারি থেকে আপলোড</h3>
+            <p>গ্যালারি থেকে পছন্দের ছবি-ভিডিও বেছে সরাসরি Drive ফোল্ডারে আপলোড করুন। কোনো চাবি বা কঠিন সেটআপ নেই।</p>
+          </div>
+        </li>
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+          <div>
+            <h3>মোবাইলের জায়গা খালি</h3>
+            <p>আপলোড হয়ে গেলে গ্যালারি থেকে মুছে ফেলতে পারবেন — মোবাইলে অনেক জায়গা খালি হবে।</p>
+          </div>
+        </li>
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5Z"/></svg></span>
+          <div>
+            <h3>অ্যাপের ভিতরেই ভিডিও প্লেয়ার</h3>
+            <p>MX Player-এর মতো প্লেয়ারে অ্যাপের ভিতরেই ভিডিও চালিয়ে দেখুন, বাইরে যেতে হবে না।</p>
+          </div>
+        </li>
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg></span>
+          <div>
+            <h3>গ্যালারিতে ফিরিয়ে আনা</h3>
+            <p>মন চাইলে যেকোনো ফাইল ডাউনলোড করে আবার গ্যালারিতে ফিরিয়ে আনুন।</p>
+          </div>
+        </li>
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg></span>
+          <div>
+            <h3>সব ফাইল ফিরে পাবেন</h3>
+            <p>অ্যাপ মুছে আবার ইনস্টল করুন বা অন্য মোবাইলে যান — একই Drive ফোল্ডারটা আবার বেছে নিলেই সব ছবি-ভিডিও ফিরে আসবে।</p>
+          </div>
+        </li>
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.6"/></svg></span>
+          <div>
+            <h3>PIN ও ফেস আনলক</h3>
+            <p>PIN নম্বর আর মুখ চিনে (ফেস আনলক) অ্যাপ খুলুন — আপনার ফাইল শুধু আপনারই থাকবে।</p>
+          </div>
+        </li>
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+          <div>
+            <h3>Google Drive-এ ফ্রি ১৫ জিবি</h3>
+            <p>ফাইল আপনার Google অ্যাকাউন্টের ফ্রি ১৫ জিবি জায়গায় থাকবে (Gmail ও Photos-এর সঙ্গে ভাগ করা) — আলাদা টাকা লাগবে না।</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">কীভাবে ইনস্টল করবেন</h2>
+      <p class="section-sub">পুরোনো মডেল হলেও চলবে — Android 5.0 বা তার উপরের সব ফোন ও টিভিতে এই অ্যাপ সাপোর্ট করে।</p>
+      <div class="install-grid">
+        <div class="install-card">
+          <h3><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>Android ফোনে</h3>
+          <ol class="steps">
+            <li><strong>ডাউনলোড বাটনে চাপ দিন</strong><span>উপরের কমলা বাটনে চাপ দিলে APK ফাইল ডাউনলোড হবে।</span></li>
+            <li><strong>ডাউনলোড করা ফাইলে চাপ দিন</strong><span>ডাউনলোড শেষ হলে ফাইলটিতে চাপ দিন। না পেলে ফোনের “Downloads” ফোল্ডারে দেখুন।</span></li>
+            <li><strong>অনুমতি চাইলে “অনুমতি দিন” চাপুন</strong><span>“অজানা অ্যাপ ইনস্টল” করার অনুমতি চাইলে Settings থেকে অনুমতি দিয়ে ফিরে আসুন।</span></li>
+            <li><strong>“ইনস্টল” চাপুন</strong><span>ইনস্টল শেষ হলে অ্যাপ খুলুন। Drive অ্যাপে “মিজান স্টোরেজ” ফোল্ডার বানিয়ে অ্যাপ থেকে ফোল্ডারটা বেছে নিন — ব্যস, তৈরি!</span></li>
+          </ol>
+        </div>
+        <div class="install-card">
+          <h3><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6"/></svg></span>Android TV-তে</h3>
+          <ol class="steps">
+            <li><strong>APK ফাইলটি টিভিতে নিন</strong><span>টিভির ব্রাউজারে এই পেজ খুলে ডাউনলোড করুন, অথবা ফোনে ডাউনলোড করে পেনড্রাইভে নিয়ে টিভিতে লাগান।</span></li>
+            <li><strong>ফাইল ম্যানেজার থেকে ফাইলটি খুলুন</strong><span>টিভির ফাইল ম্যানেজার অ্যাপে গিয়ে APK ফাইলটিতে রিমোট দিয়ে চাপ দিন।</span></li>
+            <li><strong>অনুমতি চাইলে দিয়ে দিন</strong><span>“অজানা অ্যাপ ইনস্টল” অনুমতি চাইলে Settings থেকে অনুমতি দিন।</span></li>
+            <li><strong>ইনস্টল করে ফোল্ডার বেছে নিন</strong><span>একই Google অ্যাকাউন্টের Drive ফোল্ডার বেছে নিলেই ফোনের সব ছবি-ভিডিও টিভিতেও দেখতে পাবেন। কিছু টিভিতে ফোল্ডার বাছাইয়ের পেজ নাও থাকতে পারে।</span></li>
+          </ol>
+        </div>
+      </div>
+      <p class="note"><strong>খেয়াল রাখুন:</strong> নিরাপত্তার জন্য অ্যাপটি শুধু এই পেজ থেকেই ডাউনলোড করুন। অন্য কোনো জায়গা থেকে নামালে সেটি আসল অ্যাপ নাও হতে পারে।</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="final-title">
+    <div class="wrap">
+      <div class="final">
+        <h2 id="final-title">এখনই শুরু করুন</h2>
+        <p>Gmail দিয়ে সহজে চলবে। ফোন হোক বা টিভি — একই Drive ফোল্ডারে সব ফাইল সব জায়গায়।</p>
+        <a class="download-btn" href="mizan-storage.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+          মিজান স্টোরেজ ডাউনলোড করুন
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>মিজান</strong> — ছবি, ভিডিও, গান ও মিজান স্টোরেজ অ্যাপ।</p>
+    <p>Android 5.0 বা তার উপরের ফোন ও টিভিতে চলবে।</p>
+  </div>
+</footer>
+
+</body>
+</html>

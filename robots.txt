@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# হোস্টিংয়ের পর নিচের লাইনে নিজের আসল ঠিকানা বসান:
+# Sitemap: https://username.github.io/mizan/sitemap.xml
